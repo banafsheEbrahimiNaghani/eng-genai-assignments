@@ -43,6 +43,8 @@ papers/          place the six PDFs here (not included, see below)
    a type that none of the evaluated pairs has, so it does not hint at their answers.
 
 Both strategies use exactly the same paper texts, so only the prompt differs.
+All results in `outputs/` were produced with **gemini-flash-lite-latest** via the Gemini API
+(temperature 0, one run per pair and strategy).
 
 ## How to run
 
