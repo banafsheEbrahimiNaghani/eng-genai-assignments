@@ -1,0 +1,12 @@
+{
+  "conflicting_claim": "Paper A claims that pre-trained transformer models achieve superior and generalizable performance by learning robust representations from unlabeled traffic, whereas Paper B claims that the high performance of such models is largely driven by evaluation artifacts like data shortcuts and cross-partition sharing rather than generalizable patterns.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper A evaluates its pre-trained model (ET-BERT) by assuming that high classification accuracy reflects genuine learning of robust encrypted traffic representations from unlabeled data. In contrast, Paper B investigates evaluation protocols and demonstrates that the high performance reported by state-of-the-art models is actually confounded by uncontrolled shortcut-related factors such as cross-partition sharing and Source-IP overlap. Thus, the two papers disagree on whether the reported high performance stems from genuine model generalization or methodological flaws in the evaluation protocols.",
+  "category": "methodological_disagreement",
+  "_meta": {
+    "pair": "pair2",
+    "strategy": "zero_shot",
+    "model": "gemini-flash-lite-latest",
+    "timestamp": "2026-12-06T21:28:23+00:00"
+  }
+}

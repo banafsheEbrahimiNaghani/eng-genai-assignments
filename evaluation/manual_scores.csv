@@ -1,0 +1,7 @@
+pair,strategy,gold_type,model_type,type_correct,claim_correct,explanation_score,comment
+pair1,zero_shot,methodological_disagreement,methodological_disagreement,yes,partial,3,Does not realize Paper A created CICIDS2017 (A's abstract never names it); explanation generic
+pair1,few_shot,methodological_disagreement,methodological_disagreement,yes,yes,3,Claim matches gold but explanation treats CICIDS2017 as separate from A's dataset
+pair2,zero_shot,replication_failure,methodological_disagreement,no,yes,4,Finds generalization vs shortcut conflict; B's abstract does not name ET-BERT so re-evaluation is missed
+pair2,few_shot,replication_failure,methodological_disagreement,no,yes,4,Same as zero-shot; mentions Source-IP overlap and train-test mismatch
+pair3,zero_shot,contradictory_results,contradictory_results,yes,partial,3,Contrasts two different topics; claims A reports no negative impacts which is not in A's text
+pair3,few_shot,contradictory_results,contradictory_results,yes,yes,4,Says A claims fair utilization although A's input text never mentions fairness; B side precise

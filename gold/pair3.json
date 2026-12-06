@@ -1,0 +1,21 @@
+{
+  "pair_id": "ebrahiminaghani-pair3",
+  "domain": "computer science (computer networks, congestion control)",
+  "paper_a": {
+    "title": "BBR: Congestion-Based Congestion Control",
+    "authors": "Neal Cardwell, Yuchung Cheng, C. Stephen Gunn, Soheil Hassas Yeganeh, Van Jacobson",
+    "year": 2016,
+    "doi_or_url": "https://web.stanford.edu/class/cs244/papers/bbr.pdf"
+  },
+  "paper_b": {
+    "title": "Modeling BBR's Interactions with Loss-Based Congestion Control",
+    "authors": "Ranysha Ware, Matthew K. Mukerjee, Srinivasan Seshan, Justine Sherry",
+    "year": 2019,
+    "doi_or_url": "https://doi.org/10.1145/3355369.3355604"
+  },
+  "conflicting_claim": "When BBR competes with loss-based TCP (e.g. CUBIC or Reno), it converges toward a fair share of the bottleneck bandwidth.",
+  "conflict_type": "contradictory_results",
+  "evidence_a": "Section 'Competition with Loss-Based Congestion Control' (pp. 24-25): BBR 'converges toward a fair share of the bottleneck bandwidth whether competing with other BBR flows or with loss-based congestion control'; the only caveat is that router buffers of several BDPs let loss-based flows take more than their fair share. Appendix and section 'Delayed and Stretched ACKs': the cwnd_gain of 2 (the in-flight cap) is described as a safeguard against delayed and stretched ACKs.",
+  "evidence_b": "Abstract, Sec. 3 and Fig. 1c: a single BBR flow takes a fixed ~40% of link capacity when competing with up to 16 Cubic or Reno flows, leaving just over half for the 16 others. Sec. 5.3, Eq. (5): in deep buffers BBR's share converges to 1/2 independent of the number of loss-based flows, because under competition BBR becomes limited by its in-flight cap (2 x estimated BDP). Sec. 7: the number of competing loss-based flows is not a factor in this cap, which explains reports that BBR is unfair.",
+  "explanation": "Paper A states that BBR converges toward a fair share when competing with loss-based TCP and expects deep buffers to favour the loss-based flows. Paper B shows with experiments and a model that in deep-buffered networks a single BBR flow takes a fixed share of about 40% (1/2 in the simple model) no matter how many CUBIC or Reno flows compete, which is far above a fair share when there are many competitors. B attributes this to the in-flight cap, which A presents only as a safety mechanism for delayed ACKs."
+}

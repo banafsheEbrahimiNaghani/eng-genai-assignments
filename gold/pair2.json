@@ -1,0 +1,21 @@
+{
+  "pair_id": "ebrahiminaghani-pair2",
+  "domain": "computer science (network security, encrypted traffic classification)",
+  "paper_a": {
+    "title": "ET-BERT: A Contextualized Datagram Representation with Pre-training Transformers for Encrypted Traffic Classification",
+    "authors": "Xinjie Lin, Gang Xiong, Gaopeng Gou, Zhen Li, Junzheng Shi, Jing Yu",
+    "year": 2022,
+    "doi_or_url": "https://doi.org/10.1145/3485447.3512217"
+  },
+  "paper_b": {
+    "title": "Shortcut in Generalization: Rethinking Evaluation Protocol for Encrypted Traffic Classification",
+    "authors": "Qiming Yu, Chungang Lin, Zhengyi Ma, Zijia Song, Yuliang Lu, Guozheng Yang, Dongzhen Qi",
+    "year": 2026,
+    "doi_or_url": "https://arxiv.org/abs/2610.17961"
+  },
+  "conflicting_claim": "ET-BERT learns generalizable encrypted-traffic representations, so its high benchmark scores reflect real traffic patterns rather than dataset-specific shortcuts.",
+  "conflict_type": "replication_failure",
+  "evidence_a": "Abstract, Sec. 1 and Sec. 4.2: ET-BERT is said to have 'great generalization ability' and state-of-the-art results on five tasks, e.g. F1 97.41% on CSTNET-TLS 1.3 (Table 3). Sec. 4.1.2: the Ethernet header, IP header and TCP ports are removed to avoid bias from identifying fields; each dataset is split randomly 8:1:1.",
+  "evidence_b": "Sec. IV-D / Fig. 3a: raising Source-IP overlap between training and test from 0% to 100% increases ET-BERT accuracy by 32.05 points before identifier masking, versus about 8 points after masking. Table IV (CSTNET-TLS 1.3, packet-level input): ET-BERT Macro-F1 is 82.4% originally, 4.3% when IPs are zeroed only at test time, and 35.3% when zeroed in both training and testing, leaving a 47.1-point residual gap. Sec. V-A: the residual may come from information removal, incompatibility with the pretrained representation, or both.",
+  "explanation": "Paper A reports state-of-the-art, generalizable performance for ET-BERT under random train/test splits. Paper B argues that such splits let identifiers such as source IPs be shared between training and test data, and its experiments show that ET-BERT's measured performance depends strongly on this sharing and on IP fields. When B re-evaluates ET-BERT on CSTNET-TLS 1.3, the dataset introduced by A, it cannot reproduce A's reported performance: its baseline Macro-F1 is 82.4% versus A's 97.41% F1, and the score drops sharply once shared identifiers are controlled. B itself notes that part of ET-BERT's residual gap may reflect incompatibility with pre-training rather than pure shortcut use."
+}

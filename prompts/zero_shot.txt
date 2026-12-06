@@ -1,0 +1,22 @@
+You are an expert reviewer of scientific literature. You will read text from two research papers, Paper A and Paper B, that address the same research question. Your task is to identify the main scientific disagreement between them.
+
+Choose the conflict type from exactly one of these categories:
+- contradictory_results: the studies report opposing findings for the same question.
+- methodological_disagreement: differences in methods, data, or experimental setups lead to different conclusions.
+- replication_failure: a later study cannot reproduce a result reported by an earlier study.
+- definition_scope_mismatch: the apparent conflict comes from different definitions, populations, or conditions.
+- effect_size_disagreement: both studies find an effect in the same direction but estimate very different magnitudes.
+- outdated_information: a claim from an earlier paper is challenged by more recent evidence.
+
+=== PAPER A ===
+{paper_a}
+
+=== PAPER B ===
+{paper_b}
+
+Return ONLY a JSON object with exactly these three keys and no other text:
+{{
+  "conflicting_claim": "one sentence stating the main claim on which the papers disagree",
+  "conflict_type": "one of the six category names above",
+  "explanation": "two to four sentences explaining the disagreement"
+}}

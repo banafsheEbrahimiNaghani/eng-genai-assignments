@@ -1,0 +1,21 @@
+{
+  "pair_id": "ebrahiminaghani-pair1",
+  "domain": "computer science (network security, intrusion detection)",
+  "paper_a": {
+    "title": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization",
+    "authors": "Iman Sharafaldin, Arash Habibi Lashkari, Ali A. Ghorbani",
+    "year": 2018,
+    "doi_or_url": "https://doi.org/10.5220/0006639801080116"
+  },
+  "paper_b": {
+    "title": "Troubleshooting an Intrusion Detection Dataset: the CICIDS2017 Case Study",
+    "authors": "Gints Engelen, Vera Rimmer, Wouter Joosen",
+    "year": 2021,
+    "doi_or_url": "https://intrusion-detection.distrinet-research.be/WTMC2021/Resources/wtmc2021_Engelen_Troubleshooting.pdf"
+  },
+  "conflicting_claim": "CICIDS2017 is a reliable, correctly labelled and correctly implemented benchmark dataset for ML-based network intrusion detection.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Abstract and Sec. 1: the paper 'produces a reliable dataset' that is 'completely labelled'. Sec. 5: flows are labelled by attacker/victim IP and the daily attack schedule; Random Forest reaches weighted-average Pr/Rc/F1 of 0.98/0.97/0.97 (Table 4). Table 5: CICIDS2017 is marked as meeting all 11 dataset-quality criteria, including labelling.",
+  "evidence_b": "Sec. III-A: CICFlowMeter ends a TCP flow at the first FIN packet, creating 'TCP appendix' flows that make up 25.9% of the dataset. Sec. III-B: labelling by IP and time window marks empty or failed connections as attacks (e.g. most Web Brute Force and XSS flows carry no forward payload). Sec. III-C: the DoS Hulk tool sets 'Connection: Close' instead of Keep-Alive, so the attack is ineffective. Sec. III-D: identifier fields (Flow ID, IPs, Timestamp) enable shortcut learning. Table I: more than 20% of traces are reconstructed or relabelled. Table II: weighted F1 stays at 0.99 while some classes fail (e.g. Bot F1 0.60 on the original data).",
+  "explanation": "Paper A presents CICIDS2017 as a reliable, completely labelled benchmark, supported by high aggregated ML scores and a checklist of 11 quality criteria. Paper B audits the raw traffic and the CICFlowMeter tool and finds errors in flow construction, attack implementation and labelling that affect more than 20% of the traces. B also shows that the aggregated metrics used by A hide these problems, since weighted F1 stays at 0.99 while some classes perform poorly. The disagreement is about A's data-generation and evaluation methodology, not about the reported numbers themselves."
+}

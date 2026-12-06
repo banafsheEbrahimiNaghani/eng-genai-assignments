@@ -1,0 +1,12 @@
+{
+  "conflicting_claim": "Paper A claims that BBR achieves optimal and scalable performance improvements across diverse network deployments, whereas Paper B claims that BBR exhibits unfairness and poor coexistence when competing with traditional loss-based congestion control algorithms.",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A highlights BBR's success in vastly improving throughput and reducing latency on Google's backbone and web servers without negative systemic impacts. In contrast, Paper B focuses on BBR's detrimental behavior when sharing bandwidth with traditional algorithms like CUBIC and Reno, demonstrating that BBR can unfairly dominate or distort link capacity allocation. These opposing assessments of BBR's multi-flow performance and network friendliness constitute a disagreement in their reported findings.",
+  "classification": "contradictory_results",
+  "_meta": {
+    "pair": "pair3",
+    "strategy": "zero_shot",
+    "model": "gemini-flash-lite-latest",
+    "timestamp": "2026-12-06T21:28:28+00:00"
+  }
+}

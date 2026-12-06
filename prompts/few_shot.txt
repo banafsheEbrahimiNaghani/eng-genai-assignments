@@ -1,0 +1,39 @@
+You are an expert reviewer of scientific literature. You will read text from two research papers, Paper A and Paper B, that address the same research question. Your task is to identify the main scientific disagreement between them.
+
+Choose the conflict type from exactly one of these categories:
+- contradictory_results: the studies report opposing findings for the same question.
+- methodological_disagreement: differences in methods, data, or experimental setups lead to different conclusions.
+- replication_failure: a later study cannot reproduce a result reported by an earlier study.
+- definition_scope_mismatch: the apparent conflict comes from different definitions, populations, or conditions.
+- effect_size_disagreement: both studies find an effect in the same direction but estimate very different magnitudes.
+- outdated_information: a claim from an earlier paper is challenged by more recent evidence.
+
+Here is one worked example, based on two real papers (Keskar et al., ICLR 2017, and Dinh et al., ICML 2017), showing how to do the task. The example texts are short summaries of the two abstracts.
+
+=== EXAMPLE PAPER A ===
+Stochastic gradient descent is usually run with small batches of about 32 to 512 examples. In practice, training with much larger batches leads to worse generalization. We investigate the cause of this generalization gap and present numerical evidence that large-batch methods tend to converge to sharp minimizers of the training and test functions, while small-batch methods consistently converge to flat minimizers, which we attribute to the noise in the small-batch gradient estimate. We conclude that sharp minima lead to poorer generalization, and discuss strategies to help large-batch methods close the gap.
+
+=== EXAMPLE PAPER B ===
+It is still unclear why deep networks generalize well despite their capacity to overfit. A popular hypothesis is that flat minima of the loss, found by stochastic gradient methods, generalize well. We argue that most notions of flatness are problematic for deep models and cannot directly explain generalization. For deep networks with rectifier units, we use the symmetries of the parameter space to construct models that compute exactly the same function, and therefore generalize equally well, but sit at arbitrarily sharper minima. More generally, reparametrizing a function can change the geometry of its parameter space drastically without changing its generalization.
+
+=== EXAMPLE ANSWER ===
+{{
+  "conflicting_claim": "Sharp minima of the loss function lead to poorer generalization in deep neural networks.",
+  "conflict_type": "definition_scope_mismatch",
+  "explanation": "Paper A observes that large-batch training finds sharp minima that generalize worse and concludes that sharpness causes poor generalization. Paper B shows that, for rectifier networks, a model can be made arbitrarily sharp without changing the function it computes or how well it generalizes. The disagreement therefore depends on how sharpness is defined: the common definitions are not invariant to reparametrization, so they cannot by themselves explain generalization, even though Paper A's empirical observation may still hold."
+}}
+
+Now do the same task for the following two papers.
+
+=== PAPER A ===
+{paper_a}
+
+=== PAPER B ===
+{paper_b}
+
+Return ONLY a JSON object with exactly these three keys and no other text:
+{{
+  "conflicting_claim": "one sentence stating the main claim on which the papers disagree",
+  "conflict_type": "one of the six category names above",
+  "explanation": "two to four sentences explaining the disagreement"
+}}

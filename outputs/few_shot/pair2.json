@@ -1,0 +1,11 @@
+{
+  "conflicting_claim": "High performance in encrypted traffic classification models, including pre-trained models like transformers, reflects robust generalization to generalizable traffic patterns rather than reliance on evaluation artifacts.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper A claims that its pre-trained transformer model (ET-BERT) learns generalizable traffic representations that achieve state-of-the-art performance on unseen data by leveraging large-scale unlabeled traffic. Paper B challenges this premise by showing that high performance in existing methods and pre-trained models is heavily driven by uncontrolled experimental shortcuts, such as cross-partition sharing, Source-IP overlap, and train-test feature mismatches, rather than true generalizable patterns.",
+  "_meta": {
+    "pair": "pair2",
+    "strategy": "few_shot",
+    "model": "gemini-flash-lite-latest",
+    "timestamp": "2026-12-06T21:28:38+00:00"
+  }
+}

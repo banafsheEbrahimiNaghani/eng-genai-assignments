@@ -1,0 +1,11 @@
+{
+  "conflicting_claim": "BBR achieves optimal and fair resource utilization across the network while successfully maintaining high throughput and low latency.",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A claims that BBR verges on the network optimum, fully utilizing bandwidth while maintaining small queues and improving performance dramatically over traditional loss-based algorithms like CUBIC. Conversely, Paper B reports that BBR exhibits undesirable and unfair behavior when competing with traditional algorithms, such as disproportionately consuming fixed shares of link capacity due to being window-limited by its in-flight cap.",
+  "_meta": {
+    "pair": "pair3",
+    "strategy": "few_shot",
+    "model": "gemini-flash-lite-latest",
+    "timestamp": "2026-12-06T21:28:43+00:00"
+  }
+}

@@ -1,0 +1,11 @@
+# Secret API key - never commit this
+.env
+
+# Paper PDFs are copyrighted by their publishers: download them yourself (see README)
+papers/*.pdf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
