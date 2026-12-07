@@ -97,5 +97,4 @@ explanation) are scored by hand.
 
 ## Use of AI tools
 
-Claude (Anthropic) was used to help understand the assignment, draft the gold-label
-files (which I checked against the papers), and write the Python code.
+I used Claude (Anthropic) as a coding assistant to write the Python code.
